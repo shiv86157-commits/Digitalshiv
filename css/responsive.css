@@ -1,0 +1,12 @@
+/* ===== Responsive rules ===== */
+@media(max-width:1024px){.g4,.g3{grid-template-columns:repeat(2,1fr)}.f-grid{grid-template-columns:1fr 1fr}.nav{gap:18px;font-size:.9rem}}
+@media(max-width:900px){
+.menu-btn{display:grid;place-items:center}
+.nav{position:absolute;top:74px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 4%;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .35s,visibility .35s}
+[data-theme=light] .nav{background:#fff}.nav.open{max-height:80vh;overflow:auto;visibility:visible;padding:10px 4%}
+.nav>a,.dd>a{padding:14px 0;border-bottom:1px solid var(--border);display:block}.dd-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 0 12px;background:transparent!important}
+.nav .btn{margin:14px 0 6px;justify-content:center}
+.hero-grid,.split{grid-template-columns:1fr}.hero-visual{order:-1;max-width:460px;margin:auto}
+.steps{grid-template-columns:repeat(2,1fr)}.steps::before{display:none}section{padding:68px 0}}
+@media(max-width:600px){.g3,.g4,.steps,.f-grid{grid-template-columns:1fr}.cta-row .btn{width:100%;justify-content:center}.brand img{width:42px;height:42px}.hero{padding-top:36px}}
+@media(max-width:900px){.feat,.contact-grid{grid-template-columns:1fr}.post{grid-template-columns:1fr;gap:30px}.toc{position:static;order:-1}.v-ring::after{display:none}.page-hero{padding:44px 0 52px}}

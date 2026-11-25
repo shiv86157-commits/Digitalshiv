@@ -1,0 +1,25 @@
+# Netlify: runs build.py (Python is available on Netlify) then publishes this folder.
+[build]
+  command = "python3 build.py"
+  publish = "."
+  functions = "netlify/functions"
+[[headers]]
+  for = "/shivuu/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/thank-you/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[redirects]]
+  from = "/our-work"
+  to = "/portfolio/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/our-work/*"
+  to = "/portfolio/:splat"
+  status = 301
+  force = true

@@ -1,0 +1,97 @@
+{
+ "_help": "Add a project = add an object to 'projects'. Categories are editable below. Remove 'placeholder'/'noindex' once the project is real.",
+ "categories": [
+  "Website Development",
+  "SEO",
+  "Digital Marketing",
+  "Social Media Marketing"
+ ],
+ "projects": [
+  {
+   "slug": "wayone-it-seo-audit-report",
+   "name": "WayOne IT Solutions – SEO Audit Report",
+   "category": "SEO",
+   "desc": "A full SEO audit of wayoneit.com covering on-page SEO, Core Web Vitals, technical SEO, backlinks and internal linking, with a priority-based action plan.",
+   "featured": true,
+   "client": "WayOne IT Solutions (wayoneit.com)",
+   "industry": "AI-powered app and web development",
+   "overview": "Digital Shivv prepared a complete SEO audit report for wayoneit.com, the website of WayOne IT Solutions, an AI-powered app and web development company. The report covers on-page SEO, performance and Core Web Vitals, technical SEO, backlinks and internal linking, and arranges every finding by priority.",
+   "challenge": "The site's internal linking and backlinks were in good shape, but performance (Core Web Vitals, page size and server speed) needed the most attention. Title, meta description and heading issues also needed small fixes.",
+   "strategy": "We reviewed the site section by section and wrote clear before-and-after recommendations. Every finding was ranked High, Medium, Low or Optional, so the most important fixes can be done first.",
+   "delivered": [
+    "On-page SEO review: title tag, meta description, heading structure and keyword consistency",
+    "Performance and Core Web Vitals review: LCP, page size and server response time",
+    "Technical SEO review: image alt text, URL structure, HTTP/2 and inline CSS",
+    "Backlink and internal linking review",
+    "A 15-point priority action plan"
+   ],
+   "results_title": "Key Findings",
+   "results": [
+    "Largest Contentful Paint was 3.2s against a 2.5s target, and the page size was 6.91 MB against a 5 MB recommended limit",
+    "49 backlinks from 8 referring domains, many from directory-type sites; the report recommends more relevant, quality links",
+    "6 of 144 images were missing alt text",
+    "Delivered as a 6-page report. This is an audit deliverable, so no ranking or traffic results are claimed"
+   ],
+   "image": "/assets/images/portfolio/wayone-seo-audit-cover.webp",
+   "gallery": [
+    "/assets/images/portfolio/wayone-seo-audit-cover.webp",
+    "/assets/images/portfolio/wayone-seo-audit-3.webp",
+    "/assets/images/portfolio/wayone-seo-audit-5.webp"
+   ],
+   "file": "/assets/files/wayone-it-seo-audit-report.pdf",
+   "file_label": "Download SEO Audit Report (PDF)",
+   "seo_title": "WayOne IT SEO Audit Report | SEO Portfolio | Digital Shivv",
+   "seo_description": "See a full SEO audit report Digital Shivv prepared for wayoneit.com: on-page SEO, Core Web Vitals, technical SEO, backlinks and a priority action plan."
+  },
+  {
+   "slug": "sample-project-one",
+   "name": "Sample Project One",
+   "category": "Website Development",
+   "desc": "Placeholder description. Replace with a short summary of a real project.",
+   "featured": true,
+   "placeholder": true,
+   "noindex": true
+  },
+  {
+   "slug": "sample-project-two",
+   "name": "Sample Project Two",
+   "category": "SEO",
+   "desc": "Placeholder description. Replace with a short summary of a real project.",
+   "featured": true,
+   "placeholder": true,
+   "noindex": true
+  },
+  {
+   "slug": "sample-project-three",
+   "name": "Sample Project Three",
+   "category": "Digital Marketing",
+   "desc": "Placeholder description. Replace with a short summary of a real project.",
+   "placeholder": true,
+   "noindex": true
+  },
+  {
+   "slug": "sample-project-four",
+   "name": "Sample Project Four",
+   "category": "Social Media Marketing",
+   "desc": "Placeholder description. Replace with a short summary of a real project.",
+   "placeholder": true,
+   "noindex": true
+  },
+  {
+   "slug": "sample-project-five",
+   "name": "Sample Project Five",
+   "category": "Digital Marketing",
+   "desc": "Placeholder description. Replace with a short summary of a real project.",
+   "placeholder": true,
+   "noindex": true
+  },
+  {
+   "slug": "sample-project-six",
+   "name": "Sample Project Six",
+   "category": "SEO",
+   "desc": "Placeholder description. Replace with a short summary of a real project.",
+   "placeholder": true,
+   "noindex": true
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+[
+ {"slug":"seo","icon":"🔍","name":"Search Engine Optimization (SEO)","short":"Rank higher on Google with technical, on-page and content-led SEO that brings the right visitors to your website."},
+ {"slug":"social-media-marketing","icon":"📣","name":"Social Media Marketing","short":"Build a consistent brand presence and an engaged community across the platforms your customers use."},
+ {"slug":"website-development","icon":"💻","name":"Website Design & Development","short":"Fast, mobile-friendly, conversion-focused websites that make a strong first impression."},
+ {"slug":"content-marketing","icon":"✍️","name":"Content Marketing","short":"Useful, search-friendly content that builds trust and keeps your audience coming back."},
+ {"slug":"digital-marketing","icon":"🧭","name":"Digital Marketing Strategy","short":"A clear roadmap that connects your business goals with the right channels and actions."}
+]

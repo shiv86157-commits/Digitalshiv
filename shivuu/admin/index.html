@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Digital Shivv Admin</title>
+<style>
+:root{--navy:#111B4B;--deep:#090D2C;--p:#7045CC;--v:#8B5CF6;--l:#A78BFA}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--deep);color:#dfe3ff;min-height:100vh}
+.hide{display:none!important}button{font-family:inherit;cursor:pointer}
+.btn{background:linear-gradient(135deg,var(--p),var(--v));color:#fff;border:0;padding:10px 18px;border-radius:10px;font-weight:600}.btn.g{background:transparent;border:1px solid var(--l);color:#fff}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}.box{background:var(--navy);border:1px solid #3a3f85;border-radius:22px;padding:34px;width:min(400px,100%);text-align:center}
+.box img{width:80px;border-radius:50%;margin-bottom:14px}.box input{width:100%;padding:13px;border-radius:10px;border:1px solid #3a3f85;background:var(--deep);color:#fff;margin:16px 0}
+#err{color:#ff8a8a;font-size:.9rem;min-height:20px;margin-bottom:8px}
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}aside{background:var(--navy);padding:20px 14px;border-right:1px solid #2c3170;position:sticky;top:0;height:100vh;overflow:auto}
+aside h1{font-size:1.05rem;margin:0 8px 16px;color:#fff}aside button.t{display:block;width:100%;text-align:left;background:none;border:0;color:#c6cbf0;padding:10px 12px;border-radius:10px;font-size:.92rem;margin-bottom:3px}
+aside button.t:hover,aside button.t.on{background:rgba(139,92,246,.25);color:#fff}
+main{padding:26px clamp(16px,4vw,44px);max-width:960px}main h2{color:#fff;margin-bottom:6px}.sub{color:#9aa0d0;margin-bottom:22px;font-size:.93rem}
+.bar{position:sticky;top:0;background:var(--deep);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;z-index:5;border-bottom:1px solid #2c3170;margin-bottom:22px}
+.f{margin-bottom:16px}.f label{display:block;font-size:.76rem;color:var(--l);margin-bottom:5px;letter-spacing:.04em;word-break:break-all}
+.f input,.f textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid #3a3f85;background:var(--navy);color:#fff;font:inherit}
+.f.ed input,.f.ed textarea{border-color:var(--v);box-shadow:0 0 0 2px rgba(139,92,246,.3)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:10px;border-bottom:1px solid #2c3170;text-align:left;vertical-align:top}th{color:var(--l)}
+.note{background:rgba(139,92,246,.12);border:1px solid #4b4f9c;border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:.9rem;line-height:1.6}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.cols input[type=color]{width:100%;height:46px;border:0;border-radius:10px;background:none}
+@media(max-width:800px){.app{grid-template-columns:1fr}aside{position:static;height:auto;display:flex;flex-wrap:wrap}aside h1{width:100%}aside button.t{width:auto}}
+</style></head><body>
+<div id="login"><form class="box" id="lf"><img src="../../assets/images/logo.png" alt="Digital Shivv"><h2 style="color:#fff">Admin Login</h2><input type="password" id="pw" placeholder="Password" autocomplete="current-password" required><div id="err"></div><button class="btn" style="width:100%">Login</button></form></div>
+<div class="app hide" id="app"><aside><h1>Digital Shivv Admin</h1><div id="tabs"></div></aside><main><div class="bar">
+<button class="btn" id="save">💾 Save &amp; Preview</button><button class="btn g" id="dl">⬇ Download content.json</button><label class="btn g"><input type="file" id="imp" accept=".json" hidden>⬆ Import</label><button class="btn g" id="rst">↺ Reset my edits</button><button class="btn g" id="out">Logout</button></div><div id="view"></div></main></div>
+<script>
+/* ====== CHANGE THIS PASSWORD ====== (client-side only: it hides the panel, it is NOT real security) */
+var PASSWORD='DigitalShivv@2026';
+var $=function(s){return document.querySelector(s)},view=$('#view'),secs=[],base={},local={},edited={};
+function show(){$('#login').classList.add('hide');$('#app').classList.remove('hide');init()}
+if(sessionStorage.getItem('ds_admin')==='1')show();
+$('#lf').onsubmit=function(e){e.preventDefault();if($('#pw').value===PASSWORD){sessionStorage.setItem('ds_admin','1');show()}else $('#err').textContent='Wrong password'};
+$('#out').onclick=function(){sessionStorage.removeItem('ds_admin');location.reload()};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function val(k,d){return k in edited?edited[k]:k in local?local[k]:k in base?base[k]:d}
+async function init(){
+  try{base=await (await fetch('../../content.json',{cache:'no-cache'})).json()}catch(e){base={}}
+  try{local=JSON.parse(localStorage.getItem('ds_overrides')||'{}')}catch(e){local={}}
+  try{var h=await (await fetch('../../index.html',{cache:'no-cache'})).text();var d=new DOMParser().parseFromString(h,'text/html');
+    secs=[].slice.call(d.querySelectorAll('[data-label]')).map(function(s){var seen={},f=[];[].slice.call(s.querySelectorAll('[data-c]:not([data-attr]),[data-c][data-txt]')).forEach(function(el){var k=el.dataset.c;if(!seen[k]){seen[k]=1;f.push({k:k,d:el.textContent.trim()})}});return{id:s.id||'footer',label:s.dataset.label,f:f}});
+  }catch(e){view.innerHTML='<div class="note">Could not read ../../index.html. Run the site through a server (Netlify, VS Code Live Server, or <code>python -m http.server</code>) instead of opening files directly.</div>'}
+  tabs('map')}
+function tabs(on){var t=$('#tabs');t.innerHTML='';[['map','🗺 Website Map (kahan kya hai)'],['colors','🎨 Brand Colors'],['x:blog','📝 Blog Posts'],['x:seo','🔎 Page SEO (On-Page)'],['x:publish','🚀 Publish Settings']].concat(secs.map(function(s){return[s.id,s.label]})).forEach(function(x){var b=document.createElement('button');b.className='t'+(x[0]===on?' on':'');b.textContent=x[1];b.onclick=function(){tabs(x[0])};t.appendChild(b)});render(on)}
+function render(on){
+  var bar=document.querySelector('.bar');bar.style.display=on.indexOf('x:')===0?'none':'';if(on.indexOf('x:')===0){return window.AdminX.render(on,view)}
+  if(on==='map'){var r=secs.map(function(s){return'<tr><td><b>'+esc(s.label)+'</b></td><td>#'+esc(s.id)+'</td><td>'+s.f.length+' fields</td></tr>'}).join('');
+    view.innerHTML='<h2>Website Map</h2><p class="sub">Poori website ke sections aur unme edit hone wale text fields.</p><div class="note"><b>Is panel se change ho sakta hai:</b> saare headings, paragraphs, button/link text, service &amp; FAQ content, footer contact details (email, phone, WhatsApp, Instagram), aur brand colors.<br><b>HTML/CSS file me change hota hai:</b> logo &amp; images (assets/images), SEO title/meta/canonical (index.html head), naye sections/cards add karna, naya page banana (README dekho).</div><table><tr><th>Section</th><th>Anchor</th><th>Editable</th></tr>'+r+'</table><div class="note" style="margin-top:20px"><b>Live karne ka tareeka:</b> 1) Edit karo → <b>Save &amp; Preview</b> (sirf is browser me dikhta hai). 2) <b>Download content.json</b> → file ko site ke root folder me rakho (index.html ke bagal me) → Netlify par dobara deploy. Tab sabhi visitors ko changes dikhenge.</div>';return}
+  if(on==='colors'){var c=[['--primary','Primary Purple','#7045CC'],['--violet','Violet','#8B5CF6'],['--light','Light Purple','#A78BFA'],['--navy','Navy Blue','#111B4B'],['--deep','Deep Navy','#090D2C']];
+    view.innerHTML='<h2>Brand Colors</h2><p class="sub">Poori site ke buttons, glow aur gradients is se control hote hain.</p><div class="cols">'+c.map(function(x){return'<div class="f"><label>'+x[1]+'</label><input type="color" data-k="var:'+x[0]+'" value="'+val('var:'+x[0],x[2])+'"></div>'}).join('')+'</div>';
+    view.querySelectorAll('input').forEach(function(i){i.oninput=function(){edited[i.dataset.k]=i.value}});return}
+  var s=secs.filter(function(x){return x.id===on})[0];
+  view.innerHTML='<h2>'+esc(s.label)+'</h2><p class="sub">Text badlo aur Save &amp; Preview dabao. (Section: #'+esc(s.id)+')</p>'+s.f.map(function(f,i){var v=val(f.k,f.d),long=v.length>55;return'<div class="f'+(f.k in edited||f.k in local?' ed':'')+'"><label>'+esc(f.k)+'</label>'+(long?'<textarea rows="3" data-k="'+esc(f.k)+'">'+esc(v)+'</textarea>':'<input data-k="'+esc(f.k)+'" value="'+esc(v)+'">')+'</div>'}).join('');
+  view.querySelectorAll('[data-k]').forEach(function(i){i.oninput=function(){edited[i.dataset.k]=i.value;i.parentNode.classList.add('ed')}})}
+function merged(){return Object.assign({},base,local,edited)}
+$('#save').onclick=function(){Object.assign(local,edited);edited={};localStorage.setItem('ds_overrides',JSON.stringify(local));if(confirm('Saved in this browser. Preview site in new tab?'))window.open('../../index.html','_blank')};
+$('#dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(merged(),null,2)],{type:'application/json'}));a.download='content.json';a.click()};
+$('#imp').onchange=function(e){var f=e.target.files[0];if(!f)return;f.text().then(function(t){try{Object.assign(edited,JSON.parse(t));alert('Imported. Ab Save & Preview dabao.')}catch(x){alert('Invalid JSON file')}})};
+$('#rst').onclick=function(){if(confirm('Is browser me saved saare edits delete karein?')){localStorage.removeItem('ds_overrides');local={};edited={};tabs('map')}};
+</script><script src="admin-x.js"></script></body></html>
