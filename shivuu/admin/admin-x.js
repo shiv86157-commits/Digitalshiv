@@ -68,6 +68,14 @@ function renderEditor(){var cats=(M.categories||[]).map(function(c){return'<opti
     var files=[{path:'content/blog/'+sl+'.json',text:JSON.stringify(o,null,1)+'\n'}];Object.keys(P.assets).forEach(function(k){if(html.indexOf(k)>-1||k===P.image)files.push({path:k.replace(/^\//,''),b64:P.assets[k].b64})});
     m.innerHTML='<div class="msg ok">Ready: '+(o.draft?'draft save':'publish')+' karne ke liye neeche se option chuniye.</div>';publishBox(g('p_pub'),files,[],(o.draft?'Save draft: ':'Publish blog: ')+title)};
   var d=g('p_del');if(d)d.onclick=function(){if(confirm('Is post ko site se hamesha ke liye delete karein?'))publishBox(g('p_pub'),[],['content/blog/'+P.slug+'.json'],'Delete blog: '+P.title)}}
+/* ---------- All website pages ---------- */
+function renderPages(){
+ var kind=function(p){var s=p.path;if(s==='/')return'Home';if(s.indexOf('/blog/')===0&&s!=='/blog/')return'Blog post';if(s==='/blog/')return'Blog';if(s.indexOf('/services/')===0&&s!=='/services/')return'Service';if(s==='/services/')return'Services';if(s.indexOf('/portfolio/')===0&&s!=='/portfolio/')return'Portfolio';return'Website page'};
+ var rows=(M.pages||[]).map(function(p){var k=kind(p),e=eff(p);return'<tr><td><b>'+esc(p.path==='/'?'Home':p.path.split('/').filter(Boolean).pop().replace(/-/g,' ').replace(/\\b\\w/g,function(z){return z.toUpperCase()}))+'</b><div class="mini">'+esc(p.path)+'</div></td><td>'+esc(k)+'</td><td>'+ (e.noindex?'<span class="pill sm">Noindex</span>':'<span class="pill pub">Indexable</span>')+'</td><td><button class="btn g" data-page-seo="'+esc(p.path)+'">Edit SEO</button> <a class="btn g" style="display:inline-block;text-decoration:none" href="'+esc(M.site+p.path)+'" target="_blank" rel="noopener">View Page ↗</a></td></tr>'}).join('');
+ V.innerHTML='<h2>Website Pages</h2><p class="sub">Aapki website ke sabhi existing pages ki list. Kisi page ka SEO edit karne ke liye Edit SEO par click karein.</p><div class="note"><b>Total pages: '+(M.pages||[]).length+'</b><br>Yahan se page ka SEO title, meta description, index/noindex aur share image manage hoga. Page ka actual text/layout abhi HTML source mein hai; is list se woh directly edit nahi hota.</div><div class="f"><input id="pg_search" placeholder="Search page name ya URL..."></div><table><thead><tr><th>Page</th><th>Type</th><th>Google status</th><th>Actions</th></tr></thead><tbody id="pg_rows">'+(rows||'<tr><td colspan="4">No pages found.</td></tr>')+'</tbody></table>';
+ $('[data-page-seo]').forEach(function(b){b.onclick=function(){renderSEO(b.dataset.pageSeo)}});
+ $('#pg_search').oninput=function(){var q=this.value.toLowerCase();$('#pg_rows tr').forEach(function(r){r.style.display=r.textContent.toLowerCase().indexOf(q)>-1?'':'none'})}
+}
 /* ---------- Page SEO ---------- */
 var SEOKEY=['title','description','og_image','noindex','keyword'];
 function eff(p){var o=SEOED[p.path]||{};return{title:o.title||p.default_title,description:o.description||p.default_description,og_image:o.og_image||p.default_og,noindex:'noindex' in o?!!o.noindex:p.default_noindex,keyword:o.keyword||''}}
@@ -111,5 +119,5 @@ function renderSettings(){var c=ghCfg();V.innerHTML='<h2>Publish Settings</h2><p
   $('#g_s').onclick=function(){save();m('Saved.','ok')};$('#g_c').onclick=function(){localStorage.removeItem('ds_gh');renderSettings()};
   $('#g_x').onclick=function(){save();m('Check ho raha hai...','info');gh('').then(function(j){return gh('/git/ref/heads/'+($('#g_b').value.trim()||'main')).then(function(){m('Connected: '+j.full_name+(j.permissions&&!j.permissions.push?' (lekin push permission nahi hai!)':' · branch OK'),'ok')})}).catch(function(e){m('Connect nahi hua: '+e.message,'err')})}}
 /* ---------- entry ---------- */
-window.AdminX={render:function(on,view){V=view;loadM().then(function(){if(on==='x:blog'){P=null;renderPosts()}else if(on==='x:seo')renderSEO((PG&&PG.path)||'/');else renderSettings()}).catch(function(){})}};
+window.AdminX={render:function(on,view){V=view;loadM().then(function(){if(on==='x:pages'){renderPages()}else if(on==='x:blog'){P=null;renderPosts()}else if(on==='x:seo')renderSEO((PG&&PG.path)||'/');else renderSettings()}).catch(function(){})}};
 })();
